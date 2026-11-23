@@ -1,7 +1,8 @@
 #ifndef trigger_context_h
 #define trigger_context_h
 
-#include "TriggerBinding/TriggerBinding.h"
+#include "domain/value_objects/InputAction/InputAction.h"
+#include "domain/value_objects/TriggerId/TriggerId.h"
 
 #include <unordered_map>
 
