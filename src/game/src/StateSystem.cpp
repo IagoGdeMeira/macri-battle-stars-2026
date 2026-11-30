@@ -12,10 +12,7 @@
 #include <unordered_map>
 
 StateSystem::StateSystem(EventBus& eventBus, StateMachineRegistry& registry) : bus(eventBus), registry(registry)
-{
-    this->bus.subscribe<TriggerEvent>([this](const TriggerEvent& event)
-    { this->events.push_back(event); });
-}
+{ this->bus.subscribe<TriggerEvent>([this](const TriggerEvent& event) { this->events.push_back(event); }); }
 
 void StateSystem::update(UpdateContext& ctx)
 {
