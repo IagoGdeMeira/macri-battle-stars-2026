@@ -17,14 +17,6 @@ public:
     void update(UpdateContext& ctx) override;
 
 private:
-    struct FindTransitionParams
-    {
-        const StateMachine& stateMachine;
-        StateId currentState;
-        const std::vector<TriggerId>& triggers;
-        TriggerConditionContext& ctx;
-    };
-
     EventBus& bus;
     StateMachineRegistry& registry;
     std::vector<TriggerEvent> events;
