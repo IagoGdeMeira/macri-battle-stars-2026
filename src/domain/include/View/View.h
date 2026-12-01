@@ -4,7 +4,7 @@
 #include "ComponentManager/ComponentManager.h"
 #include "ComponentStorage/ComponentStorage.h"
 
-#include <tuple>
+#include <array>
 #include <utility>
 #include <vector>
 
@@ -41,6 +41,8 @@ public:
     Iterator end() { return Iterator({ this->manager, this->baseStorage->entities(), this->baseStorage->entities().size(), this->baseIndex }); }
 
 private:
+    using StorageArray = std::array<IComponentStorage*, sizeof...(Components)>;
+
     ComponentManager& manager;
     IComponentStorage* baseStorage;
     size_t baseIndex;

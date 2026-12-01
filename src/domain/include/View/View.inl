@@ -3,13 +3,10 @@
 
 #include "View.h"
 
-#include <array>
-
 template <typename... Components>
 View<Components...>::View(ComponentManager& componentManager) : manager(componentManager)
 {
-    std::array<IComponentStorage*, sizeof...(Components)> storages = { this->manager.storage<Components>()... };
-
+    StorageArray storages = { this->manager.template storage<Components>()... };
     this->baseIndex = 0;
     this->baseStorage = storages[0];
 
@@ -42,7 +39,7 @@ template <typename... Components>
 auto View<Components...>::Iterator::operator*()
 {
     Entity e = this->cfg.entities[this->cfg.index];
-    return std::tuple<Entity, Components&...>(e, this->cfg.manager.get<Components>(e)...);
+    return std::tuple<Entity, Components&...>(e, this->cfg.manager.template get<Components>(e)...);
 }
 
 template <typename... Components>
@@ -55,7 +52,7 @@ bool View<Components...>::Iterator::matchesImpl(Entity e, std::index_sequence<I.
 {
     return (... && (
         I == this->cfg.baseIndex ||
-        this->cfg.manager.has<std::tuple_element_t<I, std::tuple<Components...>>>(e)
+        this->cfg.manager.template has<std::tuple_element_t<I, std::tuple<Components...>>>(e)
     ));
 }
 
@@ -83,8 +80,8 @@ size_t View<Components...>::size() const
 template <typename... Components>
 bool View<Components...>::matchesEntity(Entity e) const
 {
-    std::array<IComponentStorage*, sizeof...(Components)> storages = {
-        const_cast<ComponentManager&>(this->manager).storage<Components>()...};
+    StorageArray storages = { const_cast<ComponentManager&>(this->manager).template storage<Components>()...};
+
     for (size_t i = 0; i < storages.size(); ++i)
     {
         if (i == this->baseIndex) continue;
