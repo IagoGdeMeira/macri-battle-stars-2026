@@ -29,8 +29,8 @@ public:
     void update(UpdateContext& ctx) override;
 
 private:
-    Config cfg;
     EventBus& bus;
+    Config cfg;
 
     std::unordered_map<Entity, bool, Entity::Hash> wasPressed;
 

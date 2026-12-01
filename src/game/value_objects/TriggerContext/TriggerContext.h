@@ -5,6 +5,7 @@
 #include "domain/value_objects/TriggerId/TriggerId.h"
 
 #include <unordered_map>
+#include <vector>
 
 struct TriggerContext { std::unordered_map<InputAction, std::vector<TriggerId>> bindings; };
 
